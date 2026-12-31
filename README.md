@@ -1,6 +1,8 @@
 # Multi-Verse Optimizer on CEC2017
 
-C++ implementation of the Multi-Verse Optimizer (MVO), a population-based metaheuristic by Mirjalili, Mirjalili and Hatamlou (2016), and of two variants:
+Does a more elaborate algorithm search better? This project implements the Multi-Verse Optimizer (MVO) in C++, a population-based metaheuristic by Mirjalili, Mirjalili and Hatamlou (2016), adds two variants and compares the three on the 30 functions of the CEC2017 benchmark.
+
+## The algorithms
 
 - `mvo.cc`: the baseline. Universes are candidate solutions; white and black holes exchange variables between them, and wormholes move them around the best one.
 - `mvo_memetic.cc`: symmetric wormholes plus a Solis-Wets local search when the search stalls near the end.
@@ -12,7 +14,15 @@ In this implementation the roulette that picks white holes favours universes wit
 
 ![Mean rank of the three versions](images/comparison.webp)
 
-Mean rank over the 30 functions, lower is better. Neither variant improves on the baseline. The memetic one ranks worse in 30 and 50 dimensions (Wilcoxon signed-rank test, p = 0.04 in both, uncorrected).
+Mean rank over the 30 functions, from 1 (always the best) to 3 (always the worst):
+
+| Dimensions | Baseline | Memetic | Restart |
+|---|---|---|---|
+| 10 | 2.07 | 2.03 | **1.90** |
+| 30 | **1.70** | 2.27 | 2.03 |
+| 50 | **1.77** | 2.40 | 1.83 |
+
+Neither variant shows a clear improvement on the baseline. The memetic one ranks worse in 30 and 50 dimensions (Wilcoxon signed-rank test, p = 0.04 in both, uncorrected), and restarting makes no measurable difference in any.
 
 ## Build and run
 
